@@ -1,3 +1,4 @@
+using Microsoft.ML.Transforms.Image;
 using System.Diagnostics;
 using Microsoft.ML;
 using Microsoft.ML.Data;

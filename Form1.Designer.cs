@@ -1,3 +1,4 @@
+#nullable enable
 namespace YMH219_ImageClassifier
 {
     partial class Form1
