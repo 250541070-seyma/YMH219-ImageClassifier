@@ -64,16 +64,16 @@ namespace YMH219_ImageClassifier.Services
             var pipeline = _mlContext.Transforms.Conversion.MapValueToKey(
                     outputColumnName: "LabelKey",
                     inputColumnName: nameof(GoruntuVerisi.Label))
-                .Append(_mlContext.Transforms.Images.LoadImages(
+                .Append(_mlContext.Transforms.LoadImages(
                     outputColumnName: "ImageObject",
                     imageFolder: "",
                     inputColumnName: nameof(GoruntuVerisi.ImagePath)))
-                .Append(_mlContext.Transforms.Images.ResizeImages(
+                .Append(_mlContext.Transforms.ResizeImages(
                     outputColumnName: "ResizedImage",
                     imageWidth: 32,
                     imageHeight: 32,
                     inputColumnName: "ImageObject"))
-                .Append(_mlContext.Transforms.Images.ExtractPixels(
+                .Append(_mlContext.Transforms.ExtractPixels(
                     outputColumnName: "Features",
                     inputColumnName: "ResizedImage"))
                 .Append(_mlContext.MulticlassClassification.Trainers.SdcaMaximumEntropy(
