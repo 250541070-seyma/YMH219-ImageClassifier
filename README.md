@@ -32,6 +32,7 @@ Bu proje, **Nesne Tabanlı Programlama (YMH 219)** dersi Ek Uygulama Ödevi kaps
 
 ## 7. Bilinen Sınırlamalar ve Geliştirme Notları
 - Görüntüler hızlı CPU eğitimi için `32x32` piksel boyutuna ölçeklenerek piksel öznitelikleri çıkarılmaktadır; daha büyük gerçek fotoğraf veri setlerinde `Microsoft.ML.Vision` (ResNet50 transfer öğrenme) mimarisine geçiş yapılabilir.
+-  Ham `0–255` piksel değerleri ölçeklenmeden `SdcaMaximumEntropy` eğitici kullanıldığında model sınıflara eşit (`%33,33`) olasılık dağılımı üretmektedir; `ExtractPixels` aşamasında `1/255` ölçeklemesi ve `LbfgsMaximumEntropy` kullanılarak sınıf ayrımı keskinleştirilebilir.
 
 ## 8. Öğrenci Bilgileri
 - **Ad Soyad:** Şeyma Nur Katar
